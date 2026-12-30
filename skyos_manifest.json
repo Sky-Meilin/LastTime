@@ -1,0 +1,157 @@
+{
+  "name": "SkyOS",
+  "version": "0.1.0",
+  "license": "GPL-3.0-only",
+  "platforms": [
+    "android",
+    "desktop",
+    "web"
+  ],
+  "application": {
+    "language": "Kotlin",
+    "ui": "Compose Multiplatform",
+    "androidBuild": "Android Gradle Plugin",
+    "javaVersion": 17
+  },
+  "tooling": {
+    "node": true,
+    "npm": true,
+    "python": ">=3.10",
+    "gradle": true,
+    "docker": true,
+    "dockerCompose": true
+  },
+  "components": {
+    "orchestrator": "src/skyos/orchestrator.py",
+    "wormLedger": "src/skyos/worm_ledger.py",
+    "seal": "src/skyos/seal.py",
+    "bosContainerPlanner": "src/skyos/bos_container.py",
+    "fourStageLab": "src/skyos/labor_prinzip.py",
+    "agents": "src/skyos/agents.py",
+    "securityAgent": "src/skyos/security_agent.py",
+    "progressTracker": "src/skyos/progress_tracker.py",
+    "agentBridge": "src/skyos_agent_bridge.py",
+    "httpApp": "app.py",
+    "mcpServer": "src/MCP/mcp_server.py",
+    "mcpGateway": "src/MCP/mcp_server.py",
+    "knowledgeBase": "docs/ALLGEMEINE_WISSENSDATENBANK_PASCAL.md"
+  },
+  "dataLevels": {
+    "l4": {
+      "ledger": "data/L4_organized/worm_ledger.jsonl",
+      "seal": "data/L4_organized/seal.json",
+      "progress": "data/L4_organized/progress_tracker.db"
+    }
+  },
+  "securityAgency": {
+    "schemaVersion": 1,
+    "purpose": "defensive-security-agency",
+    "policy": "Sicherheitsrichtlinien/security_policy.json",
+    "architecture": "Sicherheitsrichtlinien/README.md",
+    "operatingModel": {
+      "localFirst": true,
+      "authorizedScopeOnly": true,
+      "humanApprovalForChanges": true,
+      "externalAccess": "deny-by-default",
+      "publishConfidentialData": false
+    },
+    "departments": [
+      {
+        "id": "governance",
+        "name": "Leitung, Governance und Freigabe",
+        "components": [
+          "orchestrator",
+          "agents",
+          "progressTracker"
+        ]
+      },
+      {
+        "id": "information-protection",
+        "name": "Informationsschutz und Datenschutz",
+        "components": [
+          "securityAgent"
+        ]
+      },
+      {
+        "id": "security-operations",
+        "name": "Sicherheitsbetrieb und Schnittstellen",
+        "components": [
+          "mcpGateway",
+          "agentBridge",
+          "httpApp"
+        ]
+      },
+      {
+        "id": "digital-forensics",
+        "name": "Digitale Forensik und Nachweisführung",
+        "components": [
+          "wormLedger",
+          "seal",
+          "fourStageLab"
+        ]
+      },
+      {
+        "id": "risk-compliance",
+        "name": "Risiko, Compliance und KRITIS-Dokumentation",
+        "components": [
+          "bosContainerPlanner",
+          "knowledgeBase"
+        ]
+      },
+      {
+        "id": "quality-recovery",
+        "name": "Qualitätssicherung und Wiederherstellung",
+        "components": [
+          "orchestrator",
+          "fourStageLab",
+          "progressTracker"
+        ],
+        "verification": [
+          "src/scripts/verify_all.py",
+          "tests/test_manifest.py",
+          "src/tools/node/check-project.mjs"
+        ]
+      }
+    ],
+    "workflow": [
+      "SEARCH",
+      "RESOLVE",
+      "PREVIEW",
+      "HUMAN-GATE",
+      "EXECUTE",
+      "VERIFY/RECOVER"
+    ],
+    "protectionLayers": [
+      {
+        "id": "L1",
+        "purpose": "Freigegebene Oberfläche und öffentliche Metadaten",
+        "components": [
+          "httpApp"
+        ]
+      },
+      {
+        "id": "L2",
+        "purpose": "Kontrollierte Orchestrierung und Schnittstellen",
+        "components": [
+          "orchestrator",
+          "securityAgent",
+          "mcpGateway",
+          "agentBridge",
+          "agents"
+        ]
+      },
+      {
+        "id": "L3",
+        "purpose": "Geschützte interne Logik, Nachweise und Daten; keine vertraulichen Inhalte im öffentlichen Repository",
+        "components": [
+          "wormLedger",
+          "seal",
+          "fourStageLab",
+          "progressTracker",
+          "bosContainerPlanner",
+          "knowledgeBase"
+        ]
+      }
+    ]
+  }
+}
