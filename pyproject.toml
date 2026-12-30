@@ -1,0 +1,27 @@
+[project]
+name = "skyos-tools"
+version = "0.1.0"
+description = "Standard-library utilities for the SkyOS repository"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.12,<3"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+testpaths = [
+    "tests",
+    "src/Wasserkocher-Benchmark/test_benchmark.py",
+]
+norecursedirs = [
+    "SkyOS-backup",
+    "SkyOS-old-git-meta",
+    "Wasserkocher-Benchmark",
+    ".git",
+    "node_modules",
+    "build",
+    ".gradle",
+    ".pytest_cache",
+    "__pycache__",
+]

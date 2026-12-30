@@ -1,0 +1,65 @@
+# ============================================================
+# master_spec.yaml — SkyOS Modul-Spezifikation
+# ============================================================
+# Definiert die offiziellen Module, ihre Zwecke und die Checks,
+# die auf jedem Modul laufen muessen. Wird von den Checks und
+# von der CI-Workflow-Datei .github/workflows/code-check.yml
+# als Referenz verwendet.
+# ============================================================
+
+spec_version: "1"
+project:
+  name: SkyOS
+  version: "0.1.0"
+  license: GPL-3.0-only
+
+modules:
+  - id: composeApp
+    kind: kotlin-multiplatform
+    path: composeApp
+    purpose: Compose-Multiplatform-UI fuer android, desktop und web
+    checks:
+      - ./gradlew build
+
+  - id: tools-node
+    kind: node
+    path: src/tools/node
+    purpose: Struktur-Check des Projekts
+    entry: src/tools/node/check-project.mjs
+    checks:
+      - node src/tools/node/check-project.mjs
+
+  - id: tools-python
+    kind: python
+    path: src/scripts
+    purpose: Python-Hilfstools und Tests
+    checks:
+      - python -m unittest discover -s tests
+
+  - id: tests
+    kind: python
+    path: tests
+    purpose: Prompt- und Verhaltens-Tests
+    checks:
+      - python -m unittest discover -s tests
+
+  - id: benchmark
+    kind: python
+    path: src/Wasserkocher-Benchmark
+    purpose: LLM-Benchmark mit faelle.json und Ollama
+    entry: src/Wasserkocher-Benchmark/benchmark.py
+    checks:
+      - python src/Wasserkocher-Benchmark/benchmark.py --fall PF-03
+
+quality_gates:
+  - id: python-unittest
+    command: python -m unittest discover -s tests
+  - id: project-structure
+    command: node src/tools/node/check-project.mjs
+  - id: manifest-readable
+    command: python -c "import json; json.load(open('skyos_manifest.json'))"
+
+rules:
+  - Jede Aenderung braucht einen gruenen python-unittest-Lauf.
+  - Neue Modul-Ordner werden in modules: eingetragen, nicht nur angelegt.
+  - 0-Byte-Dateien sind Fehler, keine Platzhalter.
