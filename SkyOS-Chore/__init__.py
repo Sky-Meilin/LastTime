@@ -1,0 +1,1 @@
+"""Projektpaket SkyOS-Chore."""
