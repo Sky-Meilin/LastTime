@@ -11,7 +11,23 @@
     "language": "Kotlin",
     "ui": "Compose Multiplatform",
     "androidBuild": "Android Gradle Plugin",
-    "javaVersion": 17
+    "javaVersion": 17,
+    "module": ":composeApp",
+    "versionCatalog": "libs/libs.versions.toml"
+  },
+  "runtime": {
+    "desktop": {
+      "engine": "lemonade-server",
+      "host": "http://localhost:8000",
+      "lmStudio": false
+    },
+    "android": {
+      "device": "Samsung Galaxy S23",
+      "defaultModel": "Gemma 4 E2B",
+      "optionalModels": [
+        "Gemma 4 E4B"
+      ]
+    }
   },
   "tooling": {
     "node": true,
@@ -32,7 +48,6 @@
     "progressTracker": "src/skyos/progress_tracker.py",
     "agentBridge": "src/skyos_agent_bridge.py",
     "httpApp": "app.py",
-    "mcpServer": "src/MCP/mcp_server.py",
     "mcpGateway": "src/MCP/mcp_server.py",
     "knowledgeBase": "docs/ALLGEMEINE_WISSENSDATENBANK_PASCAL.md"
   },
@@ -40,7 +55,8 @@
     "l4": {
       "ledger": "data/L4_organized/worm_ledger.jsonl",
       "seal": "data/L4_organized/seal.json",
-      "progress": "data/L4_organized/progress_tracker.db"
+      "progress": "data/L4_organized/progress_tracker.db",
+      "verifySealOnBoot": true
     }
   }
 }
