@@ -1,0 +1,46 @@
+{
+  "name": "SkyOS",
+  "version": "0.1.0",
+  "license": "GPL-3.0-only",
+  "platforms": [
+    "android",
+    "desktop",
+    "web"
+  ],
+  "application": {
+    "language": "Kotlin",
+    "ui": "Compose Multiplatform",
+    "androidBuild": "Android Gradle Plugin",
+    "javaVersion": 17
+  },
+  "tooling": {
+    "node": true,
+    "npm": true,
+    "python": ">=3.10",
+    "gradle": true,
+    "docker": true,
+    "dockerCompose": true
+  },
+  "components": {
+    "orchestrator": "src/skyos/orchestrator.py",
+    "wormLedger": "src/skyos/worm_ledger.py",
+    "seal": "src/skyos/seal.py",
+    "bosContainerPlanner": "src/skyos/bos_container.py",
+    "fourStageLab": "src/skyos/labor_prinzip.py",
+    "agents": "src/skyos/agents.py",
+    "securityAgent": "src/skyos/security_agent.py",
+    "progressTracker": "src/skyos/progress_tracker.py",
+    "agentBridge": "src/skyos_agent_bridge.py",
+    "httpApp": "app.py",
+    "mcpServer": "src/MCP/mcp_server.py",
+    "mcpGateway": "src/MCP/mcp_server.py",
+    "knowledgeBase": "docs/ALLGEMEINE_WISSENSDATENBANK_PASCAL.md"
+  },
+  "dataLevels": {
+    "l4": {
+      "ledger": "data/L4_organized/worm_ledger.jsonl",
+      "seal": "data/L4_organized/seal.json",
+      "progress": "data/L4_organized/progress_tracker.db"
+    }
+  }
+}

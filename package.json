@@ -1,0 +1,14 @@
+{
+    "name": "skyos",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "SkyOS project checks and structure validation",
+    "scripts": {
+        "test": "node src/tools/node/check-project.mjs",
+        "check": "node src/tools/node/check-project.mjs"
+    },
+    "engines": {
+        "node": ">=22.3.0"
+    }
+}

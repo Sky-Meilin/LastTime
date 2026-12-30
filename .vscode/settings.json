@@ -1,0 +1,20 @@
+{
+  "files.encoding": "utf8",
+  "python.analysis.exclude": [
+    "**/SkyOS-backup/**",
+    "**/SkyOS-old-git-meta/**",
+    "**/node_modules/**",
+    "**/.gradle/**",
+    "**/build/**",
+    "**/.venv/**"
+  ],
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/.gradle": true,
+    "**/build": true,
+    "**/node_modules": true,
+    "**/.tmp.drivedownload": true,
+    "**/.tmp.driveupload": true
+  }
+}
