@@ -1,0 +1,80 @@
+<!doctype html><html lang=de><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'"><title>SkyOS · Projektprüfung</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:900px;padding:5vw;background:#091322;color:#edf5ff;font:16px/1.5 system-ui}header,li,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{letter-spacing:3px;color:#75efcf}h1{font-size:clamp(30px,6vw,52px);margin:34px 0 0}p,small{color:#a7bbd0}section{background:#15253b;padding:22px;border-radius:20px;margin:22px 0}button,input{font:inherit;border:0;border-radius:10px;padding:12px;background:#223753;color:white;max-width:100%}button{cursor:pointer}button:first-child{background:#75efcf;color:#091322;font-weight:700}nav{flex-wrap:wrap}ul{padding:0}li{border-bottom:1px solid #253951;padding:12px 0;font:14px/1.5 monospace;overflow-wrap:anywhere}b{color:#75efcf;flex:none}.bad{color:#ffb895}progress{width:100%;accent-color:#75efcf} @media print{nav,button,input{display:none}*{color:black!important;background:white!important}}
+</style>
+<header>◈ SKYOS <small>LOKAL / 01</small></header>
+<h1>Projektprüfung</h1><p>Prüfe den Workspace-Ordner (Workspace_LM_studio) auf Vollständigkeit. Alle Daten bleiben auf deinem Gerät.</p>
+<section><strong id=statusText aria-live=polite></strong><progress id=bar value=0></progress><p id=hint>Die Liste zeigt die geplante Struktur. Wähle den Projektordner für den Abgleich.</p><button id=pick>Ordner prüfen</button> <button onclick="print()">Drucken</button></section>
+<nav><input id=filter placeholder="Pfad suchen" aria-label="Pfad suchen"><label><input type=checkbox id=only> Nur offene Punkte</label></nav>
+<ul id=rows></ul><input hidden type=file id=fallback webkitdirectory multiple>
+<script>
+const spec={
+  "dirs": [
+    "docs",
+    "docs/MCP",
+    "docs/private_docs",
+    ".vscode",
+    ".vscode/docs",
+    ".vscode/private_docs",
+    ".vscode/.ollama",
+    ".vscode/.LMstudio",
+    "Agency-Level-Up/src/MCP",
+    "Agency-Level-Up/src/skyos",
+    "Agency-Level-Up/src/scripts",
+    "Agency-Level-Up/src/tools",
+    "Agency-Level-Up/src/docs",
+    "Agency-Level-Up/src/private_docs",
+    "SkyOS/libs",
+    "Agency-Level-Up/tests",
+    "Agency-Level-Up/docs",
+    "Agency-Level-Up/private-docs",
+    "Sicherheitsrichtlinien/docs",
+    "Sicherheitsrichtlinien/private-docs",
+    "SkyOS-Chore/docs",
+    "SkyOS-Chore/private-docs"
+  ],
+  "files": [
+    "SkyOS/architecture.md",
+    "docs/ALLGEMEINE_WISSENSDATENBANK_PASCAL.md",
+    "SkyOS/manifest.json",
+    ".vscode/mcp.json",
+    "Agency-Level-Up/src/MCP/gateway.py",
+    "Agency-Level-Up/src/MCP/router.py",
+    "Agency-Level-Up/src/MCP/legacy.py",
+    "Agency-Level-Up/src/skyos/core.py",
+    "Agency-Level-Up/src/scripts/check.py",
+    "Agency-Level-Up/src/tools/audit.py",
+    "Agency-Level-Up/tests/test_system.py",
+    "docs/MCP/README.md",
+    "Agency-Level-Up/src/skyos/progress_tracker.py",
+    "Agency-Level-Up/tests/test_progress_tracker.py",
+    "Agency-Level-Up/src/skyos/integrations.py",
+    "Agency-Level-Up/tests/test_integrations.py",
+    "SkyOS-Chore/skyos_chore/__init__.py",
+    "Sicherheitsrichtlinien/skyos_security/__init__.py",
+    "Agency-Level-Up/src/skyos/workspace.py",
+    "Agency-Level-Up/tests/test_workspace.py",
+    "SkyOS/START.html"
+  ]
+}
+,paths=[...spec.dirs,...spec.files],el=id=>document.getElementById(id);
+let result={};
+function show(){
+let count=paths.filter(p=>result[p]==='OK').length;
+el('statusText').textContent=Object.keys(result).length?count+' von '+paths.length+' Pfaden gefunden':paths.length+' Sollpfade · ungeprüft';
+el('bar').max=paths.length;el('bar').value=count;
+el('rows').replaceChildren();
+for(let p of paths){
+if(!p.toLowerCase().includes(el('filter').value.toLowerCase())||el('only').checked&&result[p]==='OK')continue;
+let li=document.createElement('li'),b=document.createElement('b');li.textContent=p+(spec.dirs.includes(p)?'/':'');b.textContent=result[p]||'offen';if(result[p]!=='OK')b.className='bad';li.append(b);el('rows').append(li)}}
+async function scan(root){
+let next={};
+for(let p of paths){let h=root,a=p.split('/'),last=a.pop();
+try{for(let part of a)h=await h.getDirectoryHandle(part);
+await h[spec.dirs.includes(p)?'getDirectoryHandle':'getFileHandle'](last);next[p]='OK'}
+catch(e){next[p]=e.name==='NotFoundError'?'fehlt':e.name==='TypeMismatchError'?'Typ falsch':'unklar'}}
+result=next;el('hint').textContent=root.name+' · Nur Pfade geprüft. Inhalte und Dienste bleiben ungeprüft.';show()}
+el('pick').onclick=async()=>{try{await scan(await window.showDirectoryPicker({mode:'read'}))}catch(e){if(e.name!=='AbortError')el('fallback').click()}};
+el('fallback').onchange=e=>{let files=Array.from(e.target.files,f=>f.webkitRelativePath.split('/').slice(1).join('/'));result={};for(let p of paths)result[p]=spec.dirs.includes(p)?files.some(f=>f.startsWith(p+'/'))?'OK':'unklar':files.includes(p)?'OK':'fehlt';el('hint').textContent='Eingeschränkte Prüfung. Leere und ausgeblendete Ordner sind eventuell unsichtbar.';show()};
+el('filter').oninput=el('only').onchange=show;show()
+</script></html>

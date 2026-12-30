@@ -1,0 +1,22 @@
+{
+  "servers": {
+    "skyos": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--extra",
+        "mcp",
+        "python",
+        "${workspaceFolder}/src/MCP/mcp_server.py"
+      ]
+    },
+    "skyos-agency": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "${workspaceFolder}/Agency-Level-Up/src/MCP/gateway.py"
+      ]
+    }
+  }
+}

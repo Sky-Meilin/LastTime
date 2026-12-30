@@ -1,0 +1,64 @@
+# ==========================================
+# SkyOS — Root .gitignore (nach Absprache)
+# .env und Baustellen nie versionieren,
+# konkrete Werte nur in der lokalen .env.
+# ==========================================
+
+# --- Secrets & Umgebung ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- Gradle / Kotlin-Build ---
+.gradle/
+build/
+local.properties
+
+# --- Datenbanken & Logs (Zustand, kein Quellcode) ---
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+
+# --- L4-Wissensbasis: Ledger, Siegel und Fortschritt sind versioniert ---
+!data/L4_organized/
+!data/L4_organized/progress_tracker.db
+!data/L4_organized/worm_ledger.jsonl
+!data/L4_organized/seal.json
+
+# --- Installer & Binär-Payloads (gehören nicht ins Repo) ---
+*.exe
+*.msi
+*.tar.gz
+*.zip
+
+# --- Google-Drive-Sync (zerstört .git-Objekte — dringend auch am Ordner selbst deaktivieren!) ---
+.tmp.drivedownload/
+.tmp.driveupload/
+
+# --- Node / JS-Sandbox ---
+node_modules/
+.lmstudio/
+private_docs/
+private-docs/
+.ollama/
+.LMstudio/
+pytest-report.xml
+
+# --- IDE & OS ---
+.idea/
+.DS_Store
+Thumbs.db
+/Sicherheitsrichtlinien/skyos_security/governance_policy.json
